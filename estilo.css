@@ -1,0 +1,138 @@
+/* Una sola familia, Recursive, con dos voces: monoespaciada para el código
+   y manuscrita suelta para lo que dice una persona. */
+@font-face {
+  font-family: Recursive;
+  src: url("fuentes/recursive.woff2") format("woff2");
+  font-weight: 400 800;
+  font-display: swap;
+}
+
+:root {
+  --fondo: #dfe8f8;
+  --tinta: #17214f;
+  --tinta-suave: #46517f;
+  --pantalla: #1c2f80;
+  --subtitulo: #ffdc55;
+  --enlace: #1b3cb8;
+  --codigo: "MONO" 1, "CASL" 0;
+  --persona: "MONO" 0, "CASL" 1;
+}
+
+* { box-sizing: border-box; margin: 0; }
+
+body {
+  background: var(--fondo);
+  color: var(--tinta);
+  font: 400 1.0625rem/1.5 Recursive, "Trebuchet MS", system-ui, sans-serif;
+  font-variation-settings: var(--persona);
+  -webkit-text-size-adjust: 100%;
+}
+
+main {
+  display: grid;
+  gap: 2.75rem;
+  max-width: 34rem;
+  margin-inline: auto;
+  padding: 1.75rem 1.25rem 3.5rem;
+}
+
+h1 { font-size: 2.25rem; font-weight: 800; line-height: 1.1; letter-spacing: -0.02em; }
+h2 { font-size: 1.25rem; font-weight: 700; line-height: 1.25; margin-bottom: 0.875rem; }
+.lema { margin-top: 0.5rem; max-width: 34ch; text-wrap: pretty; color: var(--tinta-suave); }
+
+a { color: var(--enlace); text-underline-offset: 0.2em; }
+a:hover { text-decoration-thickness: 2px; }
+:focus-visible { outline: 3px solid var(--enlace); outline-offset: 3px; border-radius: 4px; }
+
+/* La pantalla con su subtítulo */
+.pantalla {
+  display: grid;
+  align-content: space-between;
+  gap: 1.5rem;
+  min-height: 12.5rem;
+  margin-top: 1.5rem;
+  padding: 1.375rem 1.25rem 1.25rem;
+  background: var(--pantalla);
+  border-radius: 1.125rem;
+}
+.codigo code {
+  font: inherit;
+  font-size: 1.125rem;
+  font-variation-settings: var(--codigo);
+  color: #fff;
+  overflow-wrap: anywhere;
+}
+.subtitulo {
+  justify-self: center;
+  max-width: 24ch;
+  font-size: 1.4375rem;
+  font-weight: 650;
+  line-height: 1.25;
+  text-align: center;
+  text-wrap: balance;
+  color: var(--subtitulo);
+}
+/* El código se convierte en voz humana. */
+.traduciendo { animation: traducir 0.7s cubic-bezier(0.2, 0.7, 0.2, 1); }
+@keyframes traducir {
+  from { font-variation-settings: var(--codigo); font-weight: 400; color: #fff; }
+}
+
+button, .boton {
+  display: inline-block;
+  padding: 0.6875rem 1.125rem;
+  border: 2px solid var(--tinta);
+  border-radius: 0.625rem;
+  background: none;
+  color: var(--tinta);
+  font: inherit;
+  font-variation-settings: inherit;
+  font-weight: 650;
+  line-height: 1.25;
+  text-decoration: none;
+  cursor: pointer;
+}
+button { margin-top: 0.875rem; }
+button[hidden] { display: none; }
+button:hover, .boton:hover { background: var(--tinta); color: #fff; }
+
+.contenido { display: grid; gap: 2.5rem; }
+
+.video {
+  display: grid;
+  grid-template-columns: 9.5rem 1fr;
+  gap: 1rem;
+  align-items: center;
+  margin-bottom: 1.125rem;
+  font-weight: 650;
+  line-height: 1.3;
+}
+.video img { display: block; width: 100%; height: auto; border-radius: 0.5rem; background: var(--pantalla); }
+.video span { overflow-wrap: anywhere; }
+
+ul { list-style: none; padding: 0; }
+.proyectos { margin-bottom: 1.125rem; }
+.proyectos li { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; }
+.proyectos a { padding-block: 0.4375rem; font-weight: 650; overflow-wrap: anywhere; }
+.proyectos span { font-size: 0.9375rem; color: var(--tinta-suave); }
+.redes { display: flex; flex-wrap: wrap; gap: 0.25rem 1.5rem; }
+.redes a { display: inline-block; padding-block: 0.4375rem; font-weight: 650; }
+
+@media (min-width: 56rem) {
+  main {
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+    gap: 4.5rem;
+    max-width: 68rem;
+    padding: 4rem 2.5rem;
+  }
+  header { position: sticky; top: 4rem; align-self: start; }
+  h1 { font-size: 3.25rem; }
+  .lema { font-size: 1.1875rem; }
+  .pantalla { min-height: 19rem; padding: 1.75rem; }
+  .codigo code { font-size: 1.375rem; }
+  .subtitulo { font-size: 2rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .traduciendo { animation: none; }
+}

@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self' https://i.ytimg.com; connect-src https://raw.githubusercontent.com; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>Alejandro Reyes: proyectos, videos y redes</title>
+<meta name="description" content="Desarrollador full stack en Nicaragua. Mis proyectos en GitHub, mi último video de YouTube y mis redes.">
+<link rel="canonical" href="https://alereyes77.github.io/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="es_NI">
+<meta property="og:url" content="https://alereyes77.github.io/">
+<meta property="og:title" content="Alejandro Reyes, el traductor de los programadores">
+<meta property="og:description" content="Mis proyectos en GitHub, mi último video de YouTube y mis redes.">
+<meta property="og:image" content="https://alereyes77.github.io/portada.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="git push --force, traducido: borro lo que subieron los demás y dejo lo mío.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#1c2f80">
+<link rel="icon" href="icono.svg" type="image/svg+xml">
+<link rel="preload" href="fuentes/recursive.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="estilo.css">
+<script type="module" src="pagina.js"></script>
+</head>
+<body>
+<main>
+  <header>
+    <h1>Alejandro Reyes</h1>
+    <p class="lema">Programo sitios y sistemas en Nicaragua. En YouTube traduzco la programación al español de todos los días.</p>
+
+    <div class="pantalla" aria-live="polite">
+      <p class="codigo"><code id="codigo">git push --force</code></p>
+      <p class="subtitulo" id="subtitulo">Borro lo que subieron los demás y dejo lo mío.</p>
+    </div>
+    <button type="button" id="otra" hidden>Traducir otra</button>
+  </header>
+
+  <div class="contenido">
+    <section aria-labelledby="t-video">
+      <h2 id="t-video">Mi último video</h2>
+      <a class="video" id="video" href="https://www.youtube.com/watch?v=X9moWy6nsUI">
+        <img src="https://i.ytimg.com/vi/X9moWy6nsUI/mqdefault.jpg" width="320" height="180" alt="">
+        <span>Claude Code Web Premium</span>
+      </a>
+      <a class="boton" href="https://www.youtube.com/@AlejandroReyes-xd2wm">Ver el canal en YouTube</a>
+    </section>
+
+    <section aria-labelledby="t-proyectos">
+      <h2 id="t-proyectos">Mis proyectos más nuevos</h2>
+      <ul class="proyectos" id="proyectos">
+        <li><a href="https://github.com/AleReyes77/kriptonodo">kriptonodo</a> <span>TypeScript</span></li>
+        <li><a href="https://github.com/AleReyes77/talamo-wear">talamo-wear</a> <span>Rust</span></li>
+        <li><a href="https://github.com/AleReyes77/AcustikDent">AcustikDent</a> <span>Python</span></li>
+        <li><a href="https://github.com/AleReyes77/brasas-nulas">brasas-nulas</a> <span>Rust</span></li>
+        <li><a href="https://github.com/AleReyes77/la-casa-del-mattarello">la-casa-del-mattarello</a> <span>TypeScript</span></li>
+      </ul>
+      <a class="boton" href="https://github.com/AleReyes77">Ver todo en GitHub</a>
+    </section>
+
+    <section aria-labelledby="t-redes">
+      <h2 id="t-redes">Hablemos</h2>
+      <ul class="redes">
+        <li><a href="https://www.linkedin.com/in/jose-alejandro-varela-reyes-317732291/">LinkedIn</a></li>
+        <li><a href="https://www.instagram.com/websystemsagency/">Instagram</a></li>
+        <li><a href="https://www.facebook.com/profile.php?id=61596093020923">Facebook</a></li>
+        <li><a href="https://www.tiktok.com/@alejandrovarelareyes256">TikTok</a></li>
+      </ul>
+    </section>
+  </div>
+</main>
+</body>
+</html>
